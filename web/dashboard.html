@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel ML | SisTraM-ML</title>
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="page-inner dashboard-page">
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <div class="brand-icon">⚙</div>
+      <div class="brand-text">
+        <span class="brand-main">SisTraM-ML</span>
+        <span class="brand-sub">Municipalidad Provincial de Yau</span>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="registro.html">Registrar Trámite</a></li>
+      <li><a href="seguimiento.html">Seguimiento</a></li>
+      <li><a href="dashboard.html" class="active">Panel ML</a></li>
+    </ul>
+    <a href="registro.html" class="btn-nav">Nuevo Trámite</a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Inicio</a> › Panel ML</div>
+    <h1 class="page-title">Panel de Monitoreo ML</h1>
+    <p class="page-desc">Métricas del modelo, rendimiento del sistema y KPIs institucionales en tiempo real.</p>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- KPI CARDS -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-icon">📋</div>
+      <div class="kpi-data">
+        <span class="kpi-val" id="k-total">0</span>
+        <span class="kpi-label">Trámites totales</span>
+      </div>
+      <div class="kpi-trend up">↑ 12% este mes</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon">⚡</div>
+      <div class="kpi-data">
+        <span class="kpi-val" id="k-activos">0</span>
+        <span class="kpi-label">En proceso</span>
+      </div>
+      <div class="kpi-trend up">↑ 8 vs ayer</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon">✅</div>
+      <div class="kpi-data">
+        <span class="kpi-val" id="k-resueltos">0</span>
+        <span class="kpi-label">Resueltos hoy</span>
+      </div>
+      <div class="kpi-trend up">↑ 23% vs semana pasada</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon">⏱</div>
+      <div class="kpi-data">
+        <span class="kpi-val" id="k-tiempo">0d</span>
+        <span class="kpi-label">Tiempo promedio</span>
+      </div>
+      <div class="kpi-trend down">↓ 60% vs proceso manual</div>
+    </div>
+    <div class="kpi-card highlight">
+      <div class="kpi-icon">🤖</div>
+      <div class="kpi-data">
+        <span class="kpi-val" id="k-accuracy">0%</span>
+        <span class="kpi-label">Accuracy del modelo</span>
+      </div>
+      <div class="kpi-trend up">↑ Mejora continua</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon">😊</div>
+      <div class="kpi-data">
+        <span class="kpi-val" id="k-nps">0</span>
+        <span class="kpi-label">NPS ciudadano</span>
+      </div>
+      <div class="kpi-trend up">↑ vs línea base</div>
+    </div>
+  </div>
+
+  <!-- GRÁFICAS -->
+  <div class="charts-grid">
+
+    <div class="chart-card">
+      <div class="chart-header">
+        <h3>Distribución por tipo de trámite</h3>
+        <span class="chart-period">Últimos 30 días</span>
+      </div>
+      <div class="chart-body">
+        <canvas id="chart-tipos"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-header">
+        <h3>Estados actuales</h3>
+        <span class="chart-period">Tiempo real</span>
+      </div>
+      <div class="chart-body">
+        <div class="donut-wrap">
+          <canvas id="chart-estados"></canvas>
+        </div>
+        <div class="donut-legend" id="donut-legend"></div>
+      </div>
+    </div>
+
+    <div class="chart-card wide">
+      <div class="chart-header">
+        <h3>Tendencia de trámites registrados</h3>
+        <span class="chart-period">Últimas 2 semanas</span>
+      </div>
+      <div class="chart-body">
+        <canvas id="chart-tendencia"></canvas>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MÉTRICAS ML -->
+  <div class="ml-metrics-section">
+    <h2>🤖 Métricas del Modelo Random Forest</h2>
+    <div class="ml-metrics-grid">
+      <div class="ml-metric-card">
+        <div class="metric-ring" id="ring-accuracy">
+          <svg viewBox="0 0 80 80">
+            <circle class="ring-bg" cx="40" cy="40" r="32"/>
+            <circle class="ring-fill accuracy" cx="40" cy="40" r="32" id="ring-fill-accuracy"/>
+          </svg>
+          <span class="ring-val" id="val-accuracy">87%</span>
+        </div>
+        <span class="metric-name">Accuracy</span>
+        <span class="metric-target">Objetivo: ≥85%</span>
+      </div>
+      <div class="ml-metric-card">
+        <div class="metric-ring">
+          <svg viewBox="0 0 80 80">
+            <circle class="ring-bg" cx="40" cy="40" r="32"/>
+            <circle class="ring-fill precision" cx="40" cy="40" r="32" id="ring-fill-precision"/>
+          </svg>
+          <span class="ring-val" id="val-precision">83%</span>
+        </div>
+        <span class="metric-name">Precision</span>
+        <span class="metric-target">Objetivo: ≥80%</span>
+      </div>
+      <div class="ml-metric-card">
+        <div class="metric-ring">
+          <svg viewBox="0 0 80 80">
+            <circle class="ring-bg" cx="40" cy="40" r="32"/>
+            <circle class="ring-fill recall" cx="40" cy="40" r="32" id="ring-fill-recall"/>
+          </svg>
+          <span class="ring-val" id="val-recall">81%</span>
+        </div>
+        <span class="metric-name">Recall</span>
+        <span class="metric-target">Objetivo: ≥80%</span>
+      </div>
+      <div class="ml-metric-card">
+        <div class="metric-ring">
+          <svg viewBox="0 0 80 80">
+            <circle class="ring-bg" cx="40" cy="40" r="32"/>
+            <circle class="ring-fill f1" cx="40" cy="40" r="32" id="ring-fill-f1"/>
+          </svg>
+          <span class="ring-val" id="val-f1">82%</span>
+        </div>
+        <span class="metric-name">F1-Score</span>
+        <span class="metric-target">Objetivo: ≥82%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLA DE TRÁMITES RECIENTES -->
+  <div class="table-section">
+    <div class="table-header">
+      <h2>Trámites recientes clasificados por ML</h2>
+      <div class="table-filters">
+        <select id="filtro-estado" onchange="filtrarTabla()" class="filter-select">
+          <option value="">Todos los estados</option>
+          <option value="Recibido">Recibido</option>
+          <option value="En Evaluación">En Evaluación</option>
+          <option value="Aprobado">Aprobado</option>
+          <option value="Observado">Observado</option>
+          <option value="Finalizado">Finalizado</option>
+        </select>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table" id="tabla-tramites">
+        <thead>
+          <tr>
+            <th>Expediente</th>
+            <th>Tipo de Trámite</th>
+            <th>Solicitante</th>
+            <th>Área</th>
+            <th>Score ML</th>
+            <th>Prioridad</th>
+            <th>Estado</th>
+            <th>Fecha</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer footer-simple">
+  <div class="container">
+    <span>© 2026 SisTraM-ML · Municipalidad Provincial de Yau · SENATI PIAD-528</span>
+  </div>
+</footer>
+
+<script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seguimiento | SisTraM-ML</title>
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="page-inner">
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <div class="brand-icon">⚙</div>
+      <div class="brand-text">
+        <span class="brand-main">SisTraM-ML</span>
+        <span class="brand-sub">Municipalidad Provincial de Yau</span>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="registro.html">Registrar Trámite</a></li>
+      <li><a href="seguimiento.html" class="active">Seguimiento</a></li>
+      <li><a href="dashboard.html">Panel ML</a></li>
+    </ul>
+    <a href="registro.html" class="btn-nav">Nuevo Trámite</a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Inicio</a> › Seguimiento</div>
+    <h1 class="page-title">Consultar estado de trámite</h1>
+    <p class="page-desc">Ingresá tu código de expediente para ver el estado actual y el historial.</p>
+  </div>
+</div>
+
+<div class="container">
+  <!-- BUSCADOR -->
+  <div class="search-box">
+    <div class="search-input-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="codigo-input" placeholder="Ej: EXP-2026-00123" class="search-input" onkeydown="if(event.key==='Enter') buscarTramite()">
+      <button class="btn-search" onclick="buscarTramite()">Consultar</button>
+    </div>
+    <div class="demo-hint">
+      Códigos de prueba: <button class="demo-code" onclick="cargarDemo('EXP-2026-00128')">EXP-2026-00128</button>
+      <button class="demo-code" onclick="cargarDemo('EXP-2026-00131')">EXP-2026-00131</button>
+      <button class="demo-code" onclick="cargarDemo('EXP-2026-00135')">EXP-2026-00135</button>
+    </div>
+  </div>
+
+  <!-- RESULTADO -->
+  <div id="resultado" class="hidden">
+    <div class="tramite-card-full">
+      <div class="tramite-header">
+        <div class="tramite-header-left">
+          <span class="tramite-badge" id="r-tipo"></span>
+          <h2 id="r-titulo"></h2>
+          <span class="tramite-code" id="r-codigo"></span>
+        </div>
+        <div class="tramite-header-right">
+          <div class="estado-badge" id="r-estado-badge"></div>
+          <div class="ml-score-display">
+            <span class="ml-label">Score ML</span>
+            <span class="ml-score-big" id="r-score"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tramite-body">
+        <div class="tramite-info-grid">
+          <div class="info-block">
+            <span class="info-lbl">Solicitante</span>
+            <span class="info-val" id="r-nombre"></span>
+          </div>
+          <div class="info-block">
+            <span class="info-lbl">Área responsable</span>
+            <span class="info-val" id="r-area"></span>
+          </div>
+          <div class="info-block">
+            <span class="info-lbl">Fecha de ingreso</span>
+            <span class="info-val" id="r-fecha"></span>
+          </div>
+          <div class="info-block">
+            <span class="info-lbl">Tiempo transcurrido</span>
+            <span class="info-val" id="r-tiempo"></span>
+          </div>
+        </div>
+
+        <!-- TIMELINE -->
+        <div class="timeline-section">
+          <h3>Historial de estados</h3>
+          <div class="timeline" id="r-timeline"></div>
+        </div>
+
+        <!-- NOTIFICACIONES -->
+        <div class="notif-section">
+          <h3>🔔 Notificaciones enviadas</h3>
+          <div class="notif-list" id="r-notificaciones"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="no-result" class="no-result hidden">
+    <div class="no-result-icon">🔎</div>
+    <h3>Expediente no encontrado</h3>
+    <p>Verificá el código ingresado. Recordá que los trámites registrados hoy pueden tardar unos minutos en aparecer.</p>
+    <a href="registro.html" class="btn-primary">Registrar nuevo trámite</a>
+  </div>
+</div>
+
+<footer class="footer footer-simple">
+  <div class="container">
+    <span>© 2026 SisTraM-ML · Municipalidad Provincial de Yau · SENATI PIAD-528</span>
+  </div>
+</footer>
+
+<script src="js/seguimiento.js"></script>
+</body>
+</html>

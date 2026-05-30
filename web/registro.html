@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registrar Trámite | SisTraM-ML</title>
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="page-inner">
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <div class="brand-icon">⚙</div>
+      <div class="brand-text">
+        <span class="brand-main">SisTraM-ML</span>
+        <span class="brand-sub">Municipalidad Provincial de Yau</span>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="registro.html" class="active">Registrar Trámite</a></li>
+      <li><a href="seguimiento.html">Seguimiento</a></li>
+      <li><a href="dashboard.html">Panel ML</a></li>
+    </ul>
+    <a href="registro.html" class="btn-nav">Nuevo Trámite</a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Inicio</a> › Registrar Trámite</div>
+    <h1 class="page-title">Registrar nuevo trámite</h1>
+    <p class="page-desc">Completá el formulario. El sistema de IA clasificará y priorizará tu solicitud automáticamente.</p>
+  </div>
+</div>
+
+<div class="container form-container">
+  <div class="form-layout">
+
+    <!-- FORMULARIO -->
+    <div class="form-main">
+      <div class="form-card">
+        <div class="form-section-title">
+          <span class="form-step">1</span>
+          Datos del Solicitante
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>DNI / CE *</label>
+            <input type="text" id="dni" placeholder="12345678" maxlength="12" class="form-input" oninput="buscarCiudadano(this.value)">
+          </div>
+          <div class="form-group">
+            <label>Nombres y Apellidos *</label>
+            <input type="text" id="nombre" placeholder="Juan Pérez García" class="form-input">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Correo Electrónico *</label>
+            <input type="email" id="email" placeholder="ejemplo@correo.com" class="form-input">
+          </div>
+          <div class="form-group">
+            <label>Teléfono / WhatsApp *</label>
+            <input type="tel" id="telefono" placeholder="999 888 777" class="form-input">
+          </div>
+        </div>
+
+        <div class="form-section-title">
+          <span class="form-step">2</span>
+          Detalle del Trámite
+        </div>
+        <div class="form-group full">
+          <label>Tipo de Trámite *</label>
+          <select id="tipo_tramite" class="form-input" onchange="actualizarInfo(this.value)">
+            <option value="">— Seleccionar —</option>
+            <option value="licencia">Licencia de Funcionamiento</option>
+            <option value="construccion">Permiso de Construcción</option>
+            <option value="residencia">Certificado de Residencia</option>
+            <option value="reclamo">Reclamo Ciudadano</option>
+            <option value="tributario">Trámite Tributario</option>
+            <option value="posesion">Certificado de Posesión</option>
+          </select>
+        </div>
+
+        <!-- Info dinámica del trámite -->
+        <div id="tramite-info" class="tramite-info-box hidden">
+          <div class="info-icon">ℹ</div>
+          <div id="tramite-info-text"></div>
+        </div>
+
+        <div class="form-group full">
+          <label>Descripción de la Solicitud *</label>
+          <textarea id="descripcion" class="form-input form-textarea" placeholder="Describí detalladamente tu solicitud, incluyendo la dirección, propósito y cualquier información relevante..."></textarea>
+        </div>
+
+        <div class="form-group full">
+          <label>Nivel de Urgencia</label>
+          <div class="urgency-options">
+            <label class="urgency-opt">
+              <input type="radio" name="urgencia" value="baja" checked>
+              <span class="urgency-label low">🟢 Normal</span>
+            </label>
+            <label class="urgency-opt">
+              <input type="radio" name="urgencia" value="media">
+              <span class="urgency-label med">🟡 Urgente</span>
+            </label>
+            <label class="urgency-opt">
+              <input type="radio" name="urgencia" value="alta">
+              <span class="urgency-label high">🔴 Crítico</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-section-title">
+          <span class="form-step">3</span>
+          Documentos Adjuntos
+        </div>
+        <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()" ondragover="dragOver(event)" ondrop="dropFile(event)">
+          <div class="upload-icon">📎</div>
+          <p>Arrastrá archivos acá o <strong>hacé click</strong> para seleccionar</p>
+          <span class="upload-hint">PDF, JPG, PNG · Máx. 5 MB por archivo</span>
+          <input type="file" id="fileInput" multiple accept=".pdf,.jpg,.jpeg,.png" style="display:none" onchange="handleFiles(this.files)">
+        </div>
+        <div id="fileList" class="file-list"></div>
+
+        <div class="form-group full">
+          <label>Canal de notificación preferido *</label>
+          <div class="channel-options">
+            <label class="channel-opt">
+              <input type="checkbox" name="canal" value="email" checked>
+              <span>📧 Email</span>
+            </label>
+            <label class="channel-opt">
+              <input type="checkbox" name="canal" value="sms">
+              <span>📱 SMS</span>
+            </label>
+            <label class="channel-opt">
+              <input type="checkbox" name="canal" value="whatsapp">
+              <span>💬 WhatsApp</span>
+            </label>
+          </div>
+        </div>
+
+        <button class="btn-submit" onclick="registrarTramite()">
+          <span id="btn-text">🚀 Registrar Trámite con IA</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="form-sidebar">
+      <div class="sidebar-card ml-preview">
+        <div class="sidebar-title">🤖 Vista previa IA</div>
+        <p class="sidebar-desc">El motor de ML analizará tu solicitud al enviarla.</p>
+        <div class="ml-preview-item">
+          <span class="preview-label">Clasificación estimada</span>
+          <span class="preview-val" id="ml-clasificacion">—</span>
+        </div>
+        <div class="ml-preview-item">
+          <span class="preview-label">Área asignada</span>
+          <span class="preview-val" id="ml-area">—</span>
+        </div>
+        <div class="ml-preview-item">
+          <span class="preview-label">Tiempo estimado</span>
+          <span class="preview-val" id="ml-tiempo">—</span>
+        </div>
+        <div class="score-bar-wrap">
+          <span class="preview-label">Score de prioridad ML</span>
+          <div class="score-bar">
+            <div class="score-fill" id="ml-score-fill" style="width:0%"></div>
+          </div>
+          <span class="score-val" id="ml-score-val">0%</span>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-title">📋 Documentos requeridos</div>
+        <ul id="docs-required">
+          <li>Seleccioná un tipo de trámite para ver los documentos necesarios.</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-title">📞 ¿Necesitás ayuda?</div>
+        <p>Central de atención ciudadana</p>
+        <p><strong>📞 (074) 123-456</strong></p>
+        <p>Lunes a Viernes · 8:00 – 17:00</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODAL ÉXITO -->
+<div id="modal-success" class="modal hidden">
+  <div class="modal-box">
+    <div class="modal-icon">✅</div>
+    <h2>¡Trámite registrado!</h2>
+    <p>Tu solicitud fue recibida y clasificada por la IA.</p>
+    <div class="modal-code" id="modal-expediente"></div>
+    <p class="modal-hint">Guardá este código para hacer el seguimiento de tu trámite.</p>
+    <div class="modal-actions">
+      <a href="seguimiento.html" class="btn-primary">Ver mi trámite</a>
+      <button onclick="closeModal()" class="btn-ghost">Nuevo trámite</button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer footer-simple">
+  <div class="container">
+    <span>© 2026 SisTraM-ML · Municipalidad Provincial de Yau · SENATI PIAD-528</span>
+  </div>
+</footer>
+
+<script src="js/registro.js"></script>
+</body>
+</html>
